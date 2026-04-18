@@ -1,0 +1,30 @@
+Your Advisor Profile Requires Additional Information
+
+Dear {{ user.first_name }},
+
+Thank you for your interest in joining the Winuyar Ailes platform as an advisor.
+
+After reviewing your profile, we need some additional information or clarification before we can approve your application.
+
+{% if reason %}Reason for Review:
+{{ reason }}
+
+{% endif %}What happens next?
+- Please review and update your profile with the required information
+- Ensure all fields are complete and accurate
+- Submit your updated profile for review
+- Our team will review your application again within 2-3 business days
+
+We're here to help you succeed on our platform!
+
+Update Your Profile: {{ login_url }}
+
+If you have any questions about the review process or need assistance updating your profile, please don't hesitate to contact our support team.
+
+Thank you for your patience and understanding.
+
+Best regards,
+Winuyar Ailes Team
+Legal Advisory Platform
+
+If you have any questions, contact us at {{ support_email }}

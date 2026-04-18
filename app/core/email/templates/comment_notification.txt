@@ -1,0 +1,28 @@
+New Message from your {{ sender_type|title }} in Case #{{ case.case_number }}
+
+Dear {{ recipient_name }},
+
+You have received a new message from your {{ sender_type }} on the Winuyar Ailes platform.
+
+Case Details:
+- Case Number: {{ case.case_number }}
+{% if case.title %}- Title: {{ case.title }}{% endif %}
+
+Message Details:
+- From: {{ sender_name }}
+- Date: {{ message_date }}
+- Message Preview: "{{ message_preview }}..."
+
+To view the complete message and respond, please log in to your account:
+{{ conversation_url }}
+
+Why did you receive this email?
+You're receiving this notification because you have an active case on Winuyar Ailes and someone has sent you a message. Timely communication helps ensure the best outcome for your case.
+
+Best regards,
+Winuyar Ailes Team
+Legal Advisory Platform
+
+If you have any questions, contact us at {{ support_email }}
+
+This is an automated notification. Please do not reply to this email.

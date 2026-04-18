@@ -1,0 +1,47 @@
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: development
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up gcloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: 'projects/246450658932/locations/global/workloadIdentityPools/github-winuyar/providers/github'
+          service_account: 'github-winuyar-sa@ailes-tech.iam.gserviceaccount.com'
+
+      - name: Setup gcloud
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ailes-tech
+
+      - name: Configure Docker to use gcloud auth
+        run: |
+          gcloud auth configure-docker europe-west2-docker.pkg.dev --quiet
+
+      - name: Build and push image
+        run: |
+          IMAGE=europe-west2-docker.pkg.dev/ailes-tech/ailes-backend-dev/ailes:latest
+          docker build -t $IMAGE .
+          docker push $IMAGE
+
+      - name: Deploy to Cloud Run
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: 'ailes'
+          image: 'europe-west2-docker.pkg.dev/ailes-tech/ailes-backend-dev/ailes:latest'
+          region: 'europe-west2'

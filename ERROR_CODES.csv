@@ -1,0 +1,34 @@
+Error Code,End User Message,Developer Message,HTTP Status,Category,Remarks
+101,Please log in to continue,Missing Bearer token in Authorization header,401,Authentication,JWT token required for authenticated endpoints
+102,Your session has expired. Please log in again,JWT token expired or invalid,401,Authentication,Token validation failed in middleware
+103,Access denied. Please use the correct login page,Role mismatch - wrong login endpoint used,403,Authorization,User role doesn't match the login endpoint (client vs advisor)
+104,Unauthorized access,Invalid JWT token signature,401,Authentication,Token signature verification failed
+105,Access denied,Invalid azp (authorized party) in JWT,403,Authorization,Frontend domain not in allowed list
+106,"There is some issue with your login, contact administrator",User role is in unsafe_metadata - webhook failed during signup,403,Authorization,Webhook failed to move role from unsafe to public metadata user cannot login
+107,Please complete your signup first,User not found in database,404,Authentication,Clerk user exists but not in our database
+108,Your account has been deactivated,User account is_active=false,403,Authorization,Soft-deleted or deactivated account
+109,Invalid webhook request,Webhook signature verification failed,401,Authentication,Missing or invalid svix headers
+110,Authentication service unavailable,CLERK_WEBHOOK_SECRET not configured,503,System,Environment variable missing
+111,Unable to verify your role. Please try again,Role field is empty or contains template syntax,403,Authorization,JWT has {{role}} or empty role field
+112,Account setup incomplete. Please contact support,No role found in JWT token,403,Authorization,Role missing from all metadata fields
+201,Please enter a valid email address,Email format validation failed,400,Validation,Email regex validation failed
+202,"Password must be at least 8 characters with uppercase, lowercase, number and special character",Password complexity requirements not met,400,Validation,Password policy enforcement
+203,Passwords do not match,Password confirmation mismatch,400,Validation,Signup form validation
+204,First name is required,Missing required field: firstName,400,Validation,Form validation error
+205,Last name is required,Missing required field: lastName,400,Validation,Form validation error
+206,Email is required,Missing required field: email,400,Validation,Form validation error
+207,Please check your email and click the verification link,Email verification required,400,Validation,Clerk requires email verification
+301,User not found,User with given ID doesn't exist,404,Resource,Database query returned no results
+302,Profile not found,User profile data is missing,404,Resource,Profile data is null or empty
+303,Legal firm not found,Legal firm with given ID doesn't exist,404,Resource,Advisor's legal firm reference invalid
+304,Resource not found,Requested resource doesn't exist,404,Resource,Generic 404 error
+401,You already have an account. Please log in,User already exists with this email,400,Business Logic,Duplicate user creation attempt
+402,Invalid role specified,Role must be 'client' or 'advisor',400,Business Logic,Invalid enum value for UserRole
+403,This feature is only available for advisors,Client attempting advisor-only action,403,Business Logic,Role-based feature restriction
+404,This feature is only available for clients,Advisor attempting client-only action,403,Business Logic,Role-based feature restriction
+501,Something went wrong. Please try again,Internal server error,500,System,Unhandled exception
+502,Database connection failed,Unable to connect to database,503,System,Cloud SQL connection error
+503,Service temporarily unavailable,Backend service unreachable,503,System,Microservice communication failure
+504,Request timeout,Operation took too long,504,System,30-second timeout exceeded
+505,Authentication service unavailable,Clerk API unreachable,503,System,External service dependency failure
+506,Failed to process webhook,Webhook processing failed after signature validation,500,System,Database error or Clerk API error during webhook processing

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>New message in your case</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background-color: #007bff; color: white; padding: 20px; border-radius: 5px; margin-bottom: 20px; text-align: center; }
+        .content { background-color: #ffffff; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        .notification-icon { font-size: 48px; margin-bottom: 10px; }
+        .button { display: inline-block; padding: 12px 24px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; margin-top: 20px; }
+        .button:hover { background-color: #0056b3; }
+        .footer { margin-top: 30px; font-size: 12px; color: #666; text-align: center; }
+        .highlight { color: #007bff; font-weight: bold; }
+        .message-box { background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin: 15px 0; border-left: 4px solid #007bff; }
+        .case-info { background-color: #e3f2fd; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .message-preview { font-style: italic; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="notification-icon">💬</div>
+            <h1>New Message</h1>
+            <p>You have a new message from your {{ sender_type|title }}</p>
+        </div>
+        
+        <div class="content">
+            <p>Dear {{ recipient_name }},</p>
+            
+            <p>You have received a <span class="highlight">new message</span> from your {{ sender_type }} on the <strong>Winuyar Ailes</strong> platform.</p>
+            
+            <div class="case-info">
+                <strong>Case #{{ case.case_number }}</strong>
+                {% if case.title %}
+                <br>{{ case.title }}
+                {% endif %}
+            </div>
+            
+            <div class="message-box">
+                <p><strong>From:</strong> {{ sender_name }}</p>
+                <p><strong>Date:</strong> {{ message_date }}</p>
+                <p><strong>Message Preview:</strong></p>
+                <p class="message-preview">"{{ message_preview }}..."</p>
+            </div>
+            
+            <p>To view the complete message and respond, please log in to your account:</p>
+            
+            <a href="{{ conversation_url }}" class="button">View Message & Reply</a>
+            
+            <p style="margin-top: 20px;">
+                <strong>Why did you receive this email?</strong><br>
+                You're receiving this notification because you have an active case on Winuyar Ailes and someone has sent you a message. Timely communication helps ensure the best outcome for your case.
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>Best regards,<br>
+            <strong>Winuyar Ailes Team</strong><br>
+            Legal Advisory Platform</p>
+            
+            <p>If you have any questions, contact us at <a href="mailto:{{ support_email }}">{{ support_email }}</a></p>
+            
+            <p style="margin-top: 10px; font-size: 11px;">
+                This is an automated notification. Please do not reply to this email.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

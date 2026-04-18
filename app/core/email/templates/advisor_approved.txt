@@ -1,0 +1,31 @@
+Congratulations! Your Advisor Profile Has Been Approved
+
+Dear {{ user.first_name }},
+
+We're excited to inform you that your advisor profile on Winuyar Ailes has been APPROVED!
+
+Your profile details:
+- Name: {{ user.first_name }} {{ user.last_name }}
+- Email: {{ user.email }}
+{% if advisor and advisor.sra_number %}- SRA Number: {{ advisor.sra_number }}
+{% endif %}{% if advisor and advisor.specialization %}- Specialization: {{ advisor.specialization }}
+{% endif %}
+
+You can now:
+✅ Receive client inquiries
+✅ Manage your advisor profile
+✅ Access the advisor dashboard
+✅ Start providing legal services
+
+Ready to get started?
+Log in to your account: {{ login_url }}
+
+If you have any questions or need assistance, please don't hesitate to contact our support team.
+
+Welcome to the Winuyar Ailes platform!
+
+Best regards,
+Winuyar Ailes Team
+Legal Advisory Platform
+
+If you have any questions, contact us at {{ support_email }}

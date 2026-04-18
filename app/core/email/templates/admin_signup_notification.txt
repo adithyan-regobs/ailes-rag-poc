@@ -1,0 +1,27 @@
+  Dear Admin,
+
+  A new advisor has successfully signed up for the platform.
+
+  Advisor Details:
+  - Name: {{ user.first_name }} {{ user.last_name }}
+  - Email: {{ user.email }}
+  - Signup Date: {{ signup_time }}
+  {% if advisor %}
+  - SRA Number: {{ advisor.sra_number or 'Not provided' }}
+  - Specialization: {{ advisor.specialization or 'Not provided' }}
+  - Website: {{ advisor.website or 'Not provided' }}
+  - Verification Status: {{ 'Verified' if advisor.is_verified else
+   'Pending Verification' }}
+  {% endif %}
+  {% if legal_firm %}
+  - Legal Firm: {{ legal_firm.name }}
+  - Firm Contact: {{ legal_firm.contact_email or 'Not provided' }}
+  {% endif %}
+
+  Please review this advisor's profile and take appropriate action
+   (approve or reject).
+
+  Admin Panel: {{ admin_panel_url }}
+
+  Best regards,
+  Winuyar Ailes System

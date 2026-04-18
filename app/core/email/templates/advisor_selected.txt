@@ -1,0 +1,36 @@
+You have been selected as an advisor
+
+Dear {{ advisor.first_name }},
+
+Great news! You have been SELECTED by a client on the Winuyar Ailes platform.
+
+🎉 You've been chosen!
+A client has selected you as their legal advisor and is ready to work with you on their case.
+
+Case Details:
+- Case Number: {{ case.case_number }}
+- Client: {{ client.first_name }} {{ client.last_name }}
+- Client Email: {{ client.email }}
+{% if case.title %}- Case Title: {{ case.title }}
+{% endif %}{% if case.description %}- Case Description: {{ case.description }}
+{% endif %}- Status: {{ case.status }}
+- Assigned Date: {{ assignment_date }}
+
+What happens next?
+✅ Log in to your advisor dashboard
+✅ Review the case details thoroughly
+✅ Contact the client to discuss their needs
+✅ Start providing legal assistance
+
+Ready to get started?
+Log in to your account: {{ login_url }}
+
+If you have any questions or need assistance, please don't hesitate to contact our support team.
+
+Thank you for being part of the Winuyar Ailes platform!
+
+Best regards,
+Winuyar Ailes Team
+Legal Advisory Platform
+
+If you have any questions, contact us at {{ support_email }}
